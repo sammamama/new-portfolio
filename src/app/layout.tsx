@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { HERO_SEEN_KEY } from "@/components/heroReveal";
 import { Caveat, Geist_Mono, Instrument_Serif, JetBrains_Mono, Newsreader } from "next/font/google";
 import localFont from "next/font/local";
@@ -73,7 +74,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="min-h-svh">{children}</body>
+      <body className="min-h-svh">
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
